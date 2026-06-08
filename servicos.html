@@ -1,0 +1,170 @@
+<!doctype html>
+<!-- @dsCard group="Brand" name="Serviços" subtitle="Página de serviços — 4 serviços, processo, CTAs" viewport="480x1100" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Sacha Farias — Serviços</title>
+<meta name="description" content="Branding, social media, thumbnails e audiovisual — design visual estratégico." />
+<link rel="icon" type="image/png" href="assets/logo-monogram-sf.png" />
+<link rel="stylesheet" href="colors_and_type.css" />
+<link rel="stylesheet" href="bio-suite.css" />
+<style>
+  .services { width: 100%; display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+  .svc {
+    position: relative; text-align: left;
+    padding: 24px 24px 26px; border-radius: 16px;
+    background: rgba(20,21,16,0.5);
+    box-shadow: inset 0 0 0 1px rgba(201,162,74,0.30);
+    transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), background var(--dur-base) var(--ease-out);
+    overflow: hidden;
+    animation: rise 700ms var(--ease-out) backwards;
+  }
+  .svc:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px rgba(201,162,74,0.55), 0 16px 36px rgba(0,0,0,0.4); background: rgba(26,27,20,0.6); }
+  .svc::before {
+    content: ""; position: absolute; top: 0; left: 0; width: 3px; height: 100%;
+    background: linear-gradient(180deg, var(--sf-gold-bright), var(--sf-gold-deep)); opacity: 0.85;
+  }
+  .svc-head { display: flex; align-items: center; gap: 14px; }
+  .svc-num { font-family: var(--font-display); font-style: italic; font-size: 15px; color: var(--sf-gold); }
+  .svc-ico { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; color: var(--sf-gold); background: rgba(201,162,74,0.10); box-shadow: inset 0 0 0 1px rgba(201,162,74,0.28); flex-shrink: 0; }
+  .svc-ico svg { width: 21px; height: 21px; stroke: currentColor; stroke-width: 1.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .svc h3 { font-family: var(--font-display); font-weight: 500; font-size: 24px; line-height: 1.05; letter-spacing: -0.01em; color: var(--sf-ivory); margin: 0; flex: 1; }
+  .svc p { font-family: var(--font-sans); font-size: 14px; line-height: 1.6; color: var(--fg-2); margin: 12px 0 0; }
+  .svc .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+  .svc .tag { font-family: var(--font-sans); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sf-gold-soft); padding: 5px 11px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(201,162,74,0.30); }
+
+  .process { width: 100%; margin-top: 36px; animation: rise 700ms var(--ease-out) backwards; }
+  .process-title { font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--sf-gold); text-align: center; margin-bottom: 18px; }
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step { display: grid; grid-template-columns: 40px 1fr; gap: 14px; padding: 0 0 22px; position: relative; }
+  .step:last-child { padding-bottom: 0; }
+  .step .dot { position: relative; display: flex; justify-content: center; }
+  .step .dot::before { content: ""; width: 13px; height: 13px; border-radius: 50%; background: var(--sf-black); box-shadow: inset 0 0 0 2px var(--sf-gold); margin-top: 4px; z-index: 1; }
+  .step:not(:last-child) .dot::after { content: ""; position: absolute; top: 16px; bottom: -6px; width: 1px; background: rgba(201,162,74,0.35); }
+  .step .stxt .n { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--sf-gold); }
+  .step .stxt h4 { font-family: var(--font-display); font-weight: 500; font-size: 18px; color: var(--sf-ivory); margin: 3px 0 4px; }
+  .step .stxt p { font-family: var(--font-sans); font-size: 13px; line-height: 1.55; color: var(--fg-3); margin: 0; }
+
+  .cta-block { width: 100%; margin-top: 36px; display: flex; flex-direction: column; gap: 12px; animation: rise 700ms var(--ease-out) backwards; }
+</style>
+</head>
+<body>
+  <div class="ambient">
+    <div class="arc a1"></div><div class="arc a2"></div><div class="arc a3"></div><div class="arc a4"></div>
+    <div class="leaf l1"></div><div class="leaf l2"></div><div class="leaf l3"></div>
+  </div>
+
+  <main class="wrap">
+    <a class="back" href="Link na Bio.html"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg> Voltar</a>
+
+    <div class="mark"><img src="assets/logo-sf-leaf.png" alt="Sacha Farias Designer" /></div>
+    <div class="page-eyebrow">O que eu faço</div>
+    <h1 class="page-title">Design visual <em>estratégico</em></h1>
+    <p class="page-intro">Cada serviço é pensado para transformar uma presença comum em uma marca profissional, coerente e que comunica valor.</p>
+
+    <section class="services">
+      <article class="svc">
+        <div class="svc-head">
+          <span class="svc-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+          <h3>Identidade Visual & Branding</h3>
+        </div>
+        <p>Logo, paleta, tipografia e aplicações — um sistema visual completo para sua marca ser reconhecida e levada a sério.</p>
+        <div class="tags"><span class="tag">Logo</span><span class="tag">Paleta</span><span class="tag">Brand board</span><span class="tag">Aplicações</span></div>
+      </article>
+
+      <article class="svc">
+        <div class="svc-head">
+          <span class="svc-ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.4"/><rect x="13" y="4" width="7" height="7" rx="1.4"/><rect x="4" y="13" width="7" height="7" rx="1.4"/><rect x="13" y="13" width="7" height="7" rx="1.4"/></svg></span>
+          <h3>Social Media Design</h3>
+        </div>
+        <p>Feed, carrosséis e stories que transformam um perfil amador em uma vitrine profissional, coerente e que vende.</p>
+        <div class="tags"><span class="tag">Feed</span><span class="tag">Carrossel</span><span class="tag">Stories</span><span class="tag">Destaques</span></div>
+      </article>
+
+      <article class="svc">
+        <div class="svc-head">
+          <span class="svc-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></span>
+          <h3>Thumbnails de Alto Impacto</h3>
+        </div>
+        <p>Capas estratégicas para criadores e canais que precisam capturar atenção em segundos e aumentar os cliques.</p>
+        <div class="tags"><span class="tag">YouTube</span><span class="tag">Cliques</span><span class="tag">Séries</span></div>
+      </article>
+
+      <article class="svc">
+        <div class="svc-head">
+          <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M4 8l5-3v14l-5-3z"/><rect x="9" y="4" width="11" height="16" rx="2"/><path d="M13 9l4 3-4 3z"/></svg></span>
+          <h3>Audiovisual & Reels</h3>
+        </div>
+        <p>Capas, edição e materiais animados pensados para gerar atenção, conexão e presença digital.</p>
+        <div class="tags"><span class="tag">Reels</span><span class="tag">Capas</span><span class="tag">Edição</span></div>
+      </article>
+    </section>
+
+    <section class="process">
+      <div class="process-title">Como funciona</div>
+      <div class="steps">
+        <div class="step">
+          <div class="dot"></div>
+          <div class="stxt"><span class="n">01 · Briefing</span><h4>Você me conta sobre o projeto</h4><p>Pelo formulário de orçamento ou WhatsApp — quanto mais detalhe, melhor.</p></div>
+        </div>
+        <div class="step">
+          <div class="dot"></div>
+          <div class="stxt"><span class="n">02 · Proposta</span><h4>Envio escopo, prazo e valor</h4><p>Tudo claro e combinado antes de começar.</p></div>
+        </div>
+        <div class="step">
+          <div class="dot"></div>
+          <div class="stxt"><span class="n">03 · Criação</span><h4>Desenvolvo a direção visual</h4><p>Com espaço para ajustes e alinhamento ao longo do caminho.</p></div>
+        </div>
+        <div class="step">
+          <div class="dot"></div>
+          <div class="stxt"><span class="n">04 · Entrega</span><h4>Você recebe os arquivos finais</h4><p>Prontos para usar, organizados e com orientações de aplicação.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-block">
+      <a class="link feat" href="orcamento.html">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6"/><path d="M9 16h6"/></svg></span>
+        <span class="t">Solicitar Orçamento</span>
+        <span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="link" href="#" data-link="whatsapp" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M20 11.8a7.8 7.8 0 0 1-11.5 6.9L4 20l1.4-4.3A7.8 7.8 0 1 1 20 11.8z"/><path d="M9 9.2c0 3 2.6 5.6 5.6 5.6l1-1.3-2.1-1-1 .8c-1-.5-1.8-1.3-2.2-2.3l.8-1-1-2z"/></svg></span>
+        <span class="t">Falar no WhatsApp</span>
+        <span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a>
+    </section>
+
+    <div class="sprig">
+      <svg viewBox="0 0 92 26">
+        <path d="M46 22 V8"/>
+        <path d="M46 14 C40 13 35 10 31 6 M40.5 13 C40 10.5 38.5 8.5 36 7"/>
+        <path d="M46 17 C52 16 57 13 61 9 M51.5 15.5 C52 13 53.5 11 56 10"/>
+        <path d="M46 11 C42 10.5 38.5 8.5 36 5.5 M40 10 C39.5 8 38.5 6.5 37 5.5"/>
+        <path d="M46 19.5 C50 19 53.5 17 56 14 M52 18 C52.5 16 53.5 14.5 55 13.5"/>
+        <circle cx="46" cy="6.5" r="1.1" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+
+    <div class="foot">
+      <div class="footline"></div>
+      <div class="keywords">
+        <span class="k">Estratégia</span><span class="sep">✦</span>
+        <span class="k">Design</span><span class="sep">✦</span>
+        <span class="k">Conexão</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const LINKS = {
+      whatsapp: 'https://wa.me/5583998090871?text=' + encodeURIComponent('Oi Sacha! Vim pela sua página de serviços e quero conversar.')
+    };
+    document.querySelectorAll('[data-link]').forEach(el => {
+      const url = LINKS[el.dataset.link];
+      if (url) el.setAttribute('href', url);
+    });
+  </script>
+</body>
+</html>

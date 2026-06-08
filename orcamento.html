@@ -1,0 +1,245 @@
+<!doctype html>
+<!-- @dsCard group="Brand" name="Solicitar Orçamento" subtitle="Formulário de briefing que envia resumo pronto ao WhatsApp" viewport="480x1100" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Sacha Farias — Solicitar Orçamento</title>
+<meta name="description" content="Conte sobre seu projeto e receba um orçamento de design visual estratégico." />
+<link rel="icon" type="image/png" href="assets/logo-monogram-sf.png" />
+<link rel="stylesheet" href="colors_and_type.css" />
+<link rel="stylesheet" href="bio-suite.css" />
+<style>
+  .form { width: 100%; display: flex; flex-direction: column; gap: 26px; margin-top: 34px; }
+  .field { display: flex; flex-direction: column; gap: 10px; animation: rise 700ms var(--ease-out) backwards; }
+  .field > .q {
+    font-family: var(--font-sans); font-size: 12px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--sf-gold-soft); display: flex; gap: 8px; align-items: baseline;
+  }
+  .field > .q .req { color: var(--sf-gold); }
+  .field > .q .opt { color: var(--fg-3); letter-spacing: 0.1em; font-size: 10px; }
+
+  input[type="text"], input[type="email"], textarea {
+    font-family: var(--font-sans); font-size: 15px; color: var(--sf-ivory);
+    background: rgba(20,21,16,0.5); border: none; border-radius: 12px;
+    padding: 14px 16px; outline: none;
+    box-shadow: inset 0 0 0 1px rgba(201,162,74,0.30);
+    transition: box-shadow var(--dur-base) var(--ease-out);
+    width: 100%;
+  }
+  input::placeholder, textarea::placeholder { color: #5C5A55; }
+  input:focus, textarea:focus { box-shadow: inset 0 0 0 1px var(--sf-gold), 0 0 0 4px rgba(201,162,74,0.12); }
+  textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
+
+  /* chip choices (checkbox / radio) */
+  .choices { display: flex; flex-wrap: wrap; gap: 9px; }
+  .chip { position: relative; cursor: pointer; }
+  .chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .chip span {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-sans); font-size: 13.5px; color: var(--fg-2);
+    padding: 10px 16px; border-radius: 999px;
+    background: rgba(20,21,16,0.5); box-shadow: inset 0 0 0 1px rgba(201,162,74,0.28);
+    transition: all var(--dur-base) var(--ease-out);
+  }
+  .chip span::before {
+    content: ""; width: 7px; height: 7px; border-radius: 50%;
+    background: transparent; box-shadow: inset 0 0 0 1px rgba(201,162,74,0.5); transition: all var(--dur-base) var(--ease-out);
+  }
+  .chip:hover span { color: var(--sf-ivory); box-shadow: inset 0 0 0 1px rgba(201,162,74,0.5); }
+  .chip input:checked + span {
+    color: var(--sf-black); background: var(--sf-gold);
+    box-shadow: inset 0 0 0 1px var(--sf-gold), 0 8px 20px rgba(201,162,74,0.2);
+  }
+  .chip input:checked + span::before { background: var(--sf-black); box-shadow: none; }
+  .chip input:focus-visible + span { outline: 2px solid var(--sf-gold-bright); outline-offset: 2px; }
+
+  .submit {
+    margin-top: 6px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    width: 100%; padding: 18px; border: none; cursor: pointer;
+    border-radius: 14px; font-family: var(--font-sans);
+    font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600;
+    color: var(--sf-black);
+    background: linear-gradient(180deg, #E5C271, #C9A24A);
+    box-shadow: 0 14px 34px rgba(201,162,74,0.24);
+    transition: all var(--dur-base) var(--ease-out);
+  }
+  .submit:hover { background: linear-gradient(180deg, #F1DCA0, #D9BC75); transform: translateY(-2px); box-shadow: 0 18px 40px rgba(201,162,74,0.32); }
+  .submit:active { transform: translateY(0) scale(0.99); }
+  .submit svg { width: 19px; height: 19px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .hint {
+    font-family: var(--font-sans); font-size: 12px; line-height: 1.5; color: var(--fg-3);
+    text-align: center; margin: 2px 0 0; display: flex; gap: 8px; justify-content: center; align-items: center;
+  }
+  .hint .spark { color: var(--sf-gold); }
+
+  /* success overlay */
+  .sent {
+    position: fixed; inset: 0; z-index: 5; display: none;
+    background: rgba(8,9,10,0.92); backdrop-filter: blur(8px);
+    align-items: center; justify-content: center; padding: 32px;
+  }
+  .sent.on { display: flex; }
+  .sent .card {
+    max-width: 360px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px;
+  }
+  .sent .ring {
+    width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center;
+    color: var(--sf-gold); box-shadow: inset 0 0 0 1.5px var(--sf-gold); font-size: 30px;
+  }
+  .sent h3 { font-family: var(--font-display); font-size: 28px; font-weight: 500; color: var(--sf-ivory); margin: 0; }
+  .sent p { font-family: var(--font-sans); font-size: 14px; line-height: 1.6; color: var(--fg-2); margin: 0; }
+  .sent a { color: var(--sf-gold); font-size: 13px; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+</style>
+</head>
+<body>
+  <div class="ambient">
+    <div class="arc a1"></div><div class="arc a2"></div><div class="arc a3"></div><div class="arc a4"></div>
+    <div class="leaf l1"></div><div class="leaf l2"></div><div class="leaf l3"></div>
+  </div>
+
+  <main class="wrap">
+    <a class="back" href="Link na Bio.html"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg> Voltar</a>
+
+    <div class="mark"><img src="assets/logo-sf-leaf.png" alt="Sacha Farias Designer" /></div>
+    <div class="page-eyebrow">Briefing · Orçamento</div>
+    <h1 class="page-title">Vamos dar <em>direção</em> ao seu projeto</h1>
+    <p class="page-intro">Responda rápido — quanto mais detalhes, mais preciso fica o orçamento. Ao enviar, abre direto no meu WhatsApp com tudo preenchido.</p>
+
+    <form class="form" id="brief" novalidate>
+      <div class="field">
+        <span class="q">Seu nome <span class="req">✦</span></span>
+        <input type="text" name="nome" placeholder="Como posso te chamar?" required />
+      </div>
+
+      <div class="field">
+        <span class="q">Marca / @ do Instagram <span class="opt">opcional</span></span>
+        <input type="text" name="marca" placeholder="@suamarca" />
+      </div>
+
+      <div class="field">
+        <span class="q">Melhor contato <span class="req">✦</span></span>
+        <input type="text" name="contato" placeholder="WhatsApp ou e-mail" required />
+      </div>
+
+      <div class="field">
+        <span class="q">O que você precisa? <span class="req">✦</span></span>
+        <div class="choices" data-group="servico">
+          <label class="chip"><input type="checkbox" name="servico" value="Identidade visual / Branding" /><span>Identidade / Branding</span></label>
+          <label class="chip"><input type="checkbox" name="servico" value="Social Media (feed/stories)" /><span>Social Media</span></label>
+          <label class="chip"><input type="checkbox" name="servico" value="Thumbnails" /><span>Thumbnails</span></label>
+          <label class="chip"><input type="checkbox" name="servico" value="Audiovisual / Reels" /><span>Audiovisual / Reels</span></label>
+          <label class="chip"><input type="checkbox" name="servico" value="Outro" /><span>Outro</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="q">Sobre o seu negócio</span>
+        <input type="text" name="segmento" placeholder="Nicho / o que você faz" />
+      </div>
+
+      <div class="field">
+        <span class="q">Você já tem identidade visual?</span>
+        <div class="choices" data-group="identidade">
+          <label class="chip"><input type="radio" name="identidade" value="Ainda não tenho" /><span>Ainda não</span></label>
+          <label class="chip"><input type="radio" name="identidade" value="Tenho, mas quero renovar" /><span>Tenho, quero renovar</span></label>
+          <label class="chip"><input type="radio" name="identidade" value="Tenho e quero manter" /><span>Tenho e quero manter</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="q">Objetivo principal</span>
+        <div class="choices" data-group="objetivo">
+          <label class="chip"><input type="radio" name="objetivo" value="Passar mais profissionalismo" /><span>Profissionalismo</span></label>
+          <label class="chip"><input type="radio" name="objetivo" value="Atrair mais clientes" /><span>Atrair clientes</span></label>
+          <label class="chip"><input type="radio" name="objetivo" value="Vender mais" /><span>Vender mais</span></label>
+          <label class="chip"><input type="radio" name="objetivo" value="Lançamento" /><span>Lançamento</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="q">Prazo desejado <span class="opt">opcional</span></span>
+        <input type="text" name="prazo" placeholder="Ex: até o fim do mês, sem pressa…" />
+      </div>
+
+      <div class="field">
+        <span class="q">Investimento previsto <span class="opt">opcional</span></span>
+        <div class="choices" data-group="orcamento">
+          <label class="chip"><input type="radio" name="orcamento" value="Até R$ 500" /><span>Até 500</span></label>
+          <label class="chip"><input type="radio" name="orcamento" value="R$ 500 – 1.500" /><span>500 – 1.5k</span></label>
+          <label class="chip"><input type="radio" name="orcamento" value="R$ 1.500 – 3.000" /><span>1.5k – 3k</span></label>
+          <label class="chip"><input type="radio" name="orcamento" value="Acima de R$ 3.000" /><span>3k+</span></label>
+          <label class="chip"><input type="radio" name="orcamento" value="Ainda não sei" /><span>Não sei ainda</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="q">Referências ou detalhes</span>
+        <textarea name="detalhes" placeholder="Links de referência, estilo que curte, o que NÃO quer, ou qualquer detalhe importante."></textarea>
+      </div>
+
+      <button type="submit" class="submit">
+        Enviar pelo WhatsApp
+        <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+      </button>
+      <p class="hint"><span class="spark">✦</span> Abre o WhatsApp com seu briefing já escrito — é só apertar enviar.</p>
+    </form>
+  </main>
+
+  <div class="sent" id="sent">
+    <div class="card">
+      <div class="ring">✦</div>
+      <h3>Quase lá!</h3>
+      <p>Abri o WhatsApp com seu briefing preenchido. Se não abriu automaticamente, toque abaixo.</p>
+      <a href="#" id="sentLink" target="_blank" rel="noopener">Abrir conversa no WhatsApp →</a>
+    </div>
+  </div>
+
+  <script>
+    // ⤵ Seu número de WhatsApp (55 + DDD + número):
+    const WHATSAPP = '5583998090871';
+
+    const form = document.getElementById('brief');
+    const sent = document.getElementById('sent');
+    const sentLink = document.getElementById('sentLink');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const val  = (n) => (form.querySelector(`[name="${n}"]`)?.value || '').trim();
+      const many = (n) => [...form.querySelectorAll(`[name="${n}"]:checked`)].map(el => el.value);
+      const one  = (n) => form.querySelector(`[name="${n}"]:checked`)?.value || '';
+
+      // simple required check
+      if (!val('nome') || !val('contato')) {
+        alert('Preencha pelo menos seu nome e contato 🌿');
+        return;
+      }
+
+      const L = [];
+      L.push('*Novo pedido de orçamento ✦*');
+      L.push('');
+      L.push('*Nome:* ' + val('nome'));
+      if (val('marca'))    L.push('*Marca/Instagram:* ' + val('marca'));
+      L.push('*Contato:* ' + val('contato'));
+      if (many('servico').length) L.push('*Serviço(s):* ' + many('servico').join(', '));
+      if (val('segmento')) L.push('*Negócio:* ' + val('segmento'));
+      if (one('identidade')) L.push('*Identidade visual:* ' + one('identidade'));
+      if (one('objetivo'))   L.push('*Objetivo:* ' + one('objetivo'));
+      if (val('prazo'))      L.push('*Prazo:* ' + val('prazo'));
+      if (one('orcamento'))  L.push('*Investimento:* ' + one('orcamento'));
+      if (val('detalhes'))   L.push('*Detalhes:* ' + val('detalhes'));
+      L.push('');
+      L.push('_Enviado pela página de orçamento ✦_');
+
+      const url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(L.join('\n'));
+      sentLink.href = url;
+      sent.classList.add('on');
+      window.open(url, '_blank');
+    });
+
+    sent.addEventListener('click', (e) => { if (e.target === sent) sent.classList.remove('on'); });
+  </script>
+</body>
+</html>
